@@ -1,10 +1,10 @@
+[![The concept on desktop and phone, with an isometric green W key being pressed](public/og.png)](https://mkf-website-concept.vercel.app)
+
 # MKF website concept
 
 An unofficial redesign of the website for [MKF](https://github.com/Keychron/MKF), Keychron's open-source firmware for magnetic keyboards.
 
 **[Open the live site](https://mkf-website-concept.vercel.app)**
-
-[![The concept on desktop and phone, with an isometric green W key being pressed](public/og.png)](https://mkf-website-concept.vercel.app)
 
 > This is a personal concept. It is not affiliated with or endorsed by Keychron. The official website is [mkf.gg](https://mkf.gg/).
 
