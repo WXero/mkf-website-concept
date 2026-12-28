@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#010409">
+<script>
+/* Runs before first paint: a saved choice wins, otherwise the system setting. */
+(function () {
+  var saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var light = saved ? saved === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.querySelector('meta[name=theme-color]').content = light ? '#f6f8fa' : '#010409';
+})();
+</script>
+<title>MKF — Magnetic Keyboard Firmware</title>
+<meta name="description" content="Open-source firmware for competitive magnetic-switch keyboards, with performance at its core and an open invitation to the community.">
+<!-- Link previews. These need absolute URLs: change the host here if the domain changes. -->
+<link rel="canonical" href="https://mkf-website-concept.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mkf-website-concept.vercel.app/">
+<meta property="og:site_name" content="MKF website concept">
+<meta property="og:title" content="MKF — Unofficial website redesign concept">
+<meta property="og:description" content="An interactive redesign concept for MKF, Keychron's open-source firmware for magnetic keyboards. Press any key to try it.">
+<meta property="og:image" content="https://mkf-website-concept.vercel.app/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MKF website concept on desktop and phone, with an isometric green W key being pressed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@xeeroo">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="header">
+  <div class="wrap header-top">
+    <a class="brand" href="#top"><!-- icon:logo --><span>Keychron <i>/</i> <b>MKF</b></span></a>
+    <div class="header-actions"><button class="icon-button" id="theme" type="button" aria-label="Switch theme"><span class="sun-off"><!-- icon:moon --></span><span class="moon-off"><!-- icon:sun --></span></button><a class="icon-button" href="https://github.com/Keychron/MKF" aria-label="MKF on GitHub"><!-- icon:mark-github --></a></div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="wrap"><a href="#overview" aria-current=true><!-- icon:book --><span data-text="Overview">Overview</span></a><a href="#features"><!-- icon:zap --><span data-text="Features">Features</span></a><a href="#performance"><!-- icon:graph --><span data-text="Performance">Performance</span></a><a href="#open-source"><!-- icon:repo --><span data-text="Open source">Open source</span></a></div></nav>
+<main>
+  <section class="wrap hero">
+    <div class="copy">
+      <p class="label">Open source · For the community</p>
+      <h1>Open-source magnetic keyboard firmware.</h1>
+      <p class="lead">Meet MKF — Magnetic Keyboard Firmware. Open-source firmware for competitive magnetic-switch keyboards, with performance at its core and an open invitation to the community.</p>
+      <div class="actions"><a class="button primary" href="#overview">Explore MKF <!-- icon:arrow-right --></a><a class="button" href="https://github.com/Keychron/MKF"><!-- icon:code --> View source code</a></div>
+    </div>
+    <div class="demo" id="demo">
+      <button class="stage" id="stage" type="button" aria-label="Press the key"><!-- art:key-iso-up --></button>
+      <div class="panel">
+        <div class="readout"><p><span class="fine">Press any key</span><span class="coarse">Tap the key</span></p><p class="state" id="state">Key up</p></div>
+        <div class="track"><div class="fill" id="fill"></div><input id="actuation" type="range" min="0.2" max="3.3" step="0.05" value="1.7" aria-label="Actuation point in millimetres"></div>
+        <div class="readout small"><p>Travel <output id="travel">0.00 mm</output></p><label for="actuation">Actuation point <output id="point">1.70 mm</output></label></div>
+      </div>
+      <p class="caption">Simulated travel · Concept illustration</p>
+    </div>
+  </section>
+  <div class="wrap strip"><p><b>MKF</b> Magnetic Keyboard Firmware, by <b>Keychron</b></p><ul><li class="accent">Magnetic switches</li><li class="success">Up to 8K polling</li><li class="done">Open source</li></ul></div>
+
+  <section class="wrap section" id="overview">
+    <div class="section-heading"><div><p class="eyebrow">The firmware, re-focused</p><h2>Magnetic by design. Competitive by nature.</h2></div><p>An open firmware foundation for magnetic gaming keyboards, with room for the project and its community to grow.</p></div>
+    <ul class="cards"><li class="card"><span class="card-icon"><!-- icon:pulse --></span><h3>Made for magnetic switches</h3><p>Tune actuation distance and Rapid Trigger sensitivity to shape how magnetic key travel becomes input.</p></li><li class="card"><span class="card-icon"><!-- icon:zap --></span><h3>Up to 8K polling</h3><p>Up to 8,000 Hz USB polling, with a nominal 125 μs polling interval at 8K.</p></li><li class="card"><span class="card-icon"><!-- icon:rocket --></span><h3>Competition comes first</h3><p>Built with competitive performance in mind. Configure multi-stage commands, opposing-key behavior and analog gamepad input around the way you play.</p></li><li class="card"><span class="card-icon"><!-- icon:git-branch --></span><h3>Room to evolve</h3><p>An open direction for different keyboard designs. Future directions may include other polling rates, such as 1K, and wireless connectivity as the project evolves.</p></li><li class="card"><span class="card-icon"><!-- icon:law --></span><h3>Open source under GPL-3.0</h3><p>MKF firmware uses the GPL-3.0 license. Explore the source, share ideas, and contribute improvements under the project’s license terms.</p></li><li class="card"><span class="card-icon"><!-- icon:people --></span><h3>Open to the community</h3><p>A place for keyboard developers, enthusiasts, and players to exchange ideas, contribute, and help shape what comes next.</p></li></ul>
+  </section>
+
+  <section class="wrap section" id="features">
+    <div class="section-heading"><div><h2>Make every part of a key press count.</h2></div><p>Tune triggering, combine commands and explore analog input. Discover the magnetic keyboard features supported by MKF.</p></div>
+    <div class="tabs" role="tablist" aria-label="MKF features"><button role="tab" type="button" id="tab-actuation" aria-controls="panel-actuation" aria-selected="true"><span data-text="Actuation &amp; Rapid Trigger">Actuation &amp; Rapid Trigger</span></button><button role="tab" type="button" id="tab-commands" aria-controls="panel-commands" aria-selected="false" tabindex=-1><span data-text="One Key Multiple Commands">One Key Multiple Commands</span></button><button role="tab" type="button" id="tab-long-press" aria-controls="panel-long-press" aria-selected="false" tabindex=-1><span data-text="Long-Press Switch">Long-Press Switch</span></button><button role="tab" type="button" id="tab-socd" aria-controls="panel-socd" aria-selected="false" tabindex=-1><span data-text="SOCD">SOCD</span></button><button role="tab" type="button" id="tab-gamepad" aria-controls="panel-gamepad" aria-selected="false" tabindex=-1><span data-text="Gamepad Analog">Gamepad Analog</span></button><button role="tab" type="button" id="tab-curve" aria-controls="panel-curve" aria-selected="false" tabindex=-1><span data-text="Response Curve">Response Curve</span></button><button role="tab" type="button" id="tab-pdo" aria-controls="panel-pdo" aria-selected="false" tabindex=-1><span data-text="PDO">PDO</span></button><button role="tab" type="button" id="tab-turbo" aria-controls="panel-turbo" aria-selected="false" tabindex=-1><span data-text="Turbocharged">Turbocharged</span></button></div>
+    <div class="panels">
+    <div role="tabpanel" id="panel-actuation" aria-labelledby="tab-actuation">
+      <div class="feature-copy"><h3>Set the trigger. Tune the response.</h3><div><p class="feature-lead">Choose how far a key travels before it registers, and adjust Rapid Trigger sensitivity for repeated inputs as the key moves.</p><ul><li><b>Actuation Distance</b> — set the travel point that registers a key press.</li><li><b>Rapid Trigger</b> — enable rapid triggering and adjust its sensitivity, with Basic and Advanced settings.</li><li><b>Trigger Demo and Test Keys</b> let you inspect key behavior and input values.</li></ul></div></div>
+      <div class="figure" data-figure="actuation"></div>
+    </div>
+    <div role="tabpanel" id="panel-commands" aria-labelledby="tab-commands" hidden>
+      <div class="feature-copy"><h3>More commands in one key’s travel.</h3><div><p class="feature-lead">Assign different commands to four stages of a key’s press and release. Build a sequence around the way you press and release a single key.</p><ul><li>Four stages: Starting Trigger, Bottom In, Bottom Out and BounceBack.</li><li>Choose the commands and configure the trigger points in the settings interface.</li></ul></div></div>
+      <div class="figure" data-figure="commands"></div>
+    </div>
+    <div role="tabpanel" id="panel-long-press" aria-labelledby="tab-long-press" hidden>
+      <div class="feature-copy"><h3>Quick successive triggers from one press.</h3><div><p class="feature-lead">Use Long-Press Switch to trigger the selected key in quick succession with one press.</p><ul><li>Choose the key and enable the function from its settings panel.</li><li>Manage the configured keys in the Keys Set list.</li></ul></div></div>
+      <div class="figure" data-figure="long-press"></div>
+    </div>
+    <div role="tabpanel" id="panel-socd" aria-labelledby="tab-socd" hidden>
+      <div class="feature-copy"><h3>Choose how opposing inputs are resolved.</h3><div><p class="feature-lead">Set the behavior of paired opposing keys with Rappy Snappy, Last Key Priority, Absolute Priority or Neutral.</p><ul><li>When both keys are pressed, Rappy Snappy compares their travel: the deeper key triggers while the other resets.</li><li>Select a mode and manage the paired keys in the bound-command list.</li></ul></div></div>
+      <div class="figure" data-figure="socd"></div>
+    </div>
+    <div role="tabpanel" id="panel-gamepad" aria-labelledby="tab-gamepad" hidden>
+      <div class="feature-copy"><h3>Bring analog gamepad input to your keys.</h3><div><p class="feature-lead">Map keyboard keys to sticks, triggers and gamepad buttons, with an effect preview to check the resulting input.</p><ul><li>Choose the Standard Controller or Xbox Controller option.</li><li>Control whether keyboard typing and controller recognition are enabled.</li><li>Reconnect the keyboard after changing controller recognition settings for the changes to take effect.</li></ul></div></div>
+      <div class="figure" data-figure="gamepad"></div>
+    </div>
+    <div role="tabpanel" id="panel-curve" aria-labelledby="tab-curve" hidden>
+      <div class="feature-copy"><h3>Shape how travel becomes analog input.</h3><div><p class="feature-lead">Choose a response curve to change how key travel translates into analog output.</p><ul><li>Linear and Smooth profiles provide two response options.</li><li>The curve display shows the relationship between travel and output.</li></ul></div></div>
+      <div class="figure" data-figure="curve"></div>
+    </div>
+    <div role="tabpanel" id="panel-pdo" aria-labelledby="tab-pdo" hidden>
+      <div class="feature-copy"><h3>Press deeper for more triggers.</h3><div><p class="feature-lead">PDO increases the number of triggers as you press the selected key deeper.</p><ul><li>Configure the maximum trigger count for the selected key.</li><li>Manage enabled keys in the Keys Set list.</li></ul></div></div>
+      <div class="figure" data-figure="pdo"></div>
+    </div>
+    <div role="tabpanel" id="panel-turbo" aria-labelledby="tab-turbo" hidden>
+      <div class="feature-copy"><h3>Repeat inputs at your chosen pace.</h3><div><p class="feature-lead">Produce continuous repeated input when pressing a selected key, and adjust the repeat settings.</p><ul><li>Tune the repeat behavior with the Key Press Speed control.</li><li>Choose the keys that use Turbocharged and manage them in the settings list.</li></ul></div></div>
+      <div class="figure" data-figure="turbo"></div>
+    </div>
+    </div>
+    <p class="note">Select a feature to explore how it works.</p>
+  </section>
+
+  <section class="wrap section" id="performance">
+    <div class="box polling-box">
+      <div class="polling-body">
+        <div>
+          <p class="eyebrow">8K, explained</p>
+          <h2>Up to 8K polling. <br>Room for what comes next.</h2>
+          <p class="body">At 8K, USB polling runs at a nominal 8,000 Hz — one polling opportunity every 125 microseconds. A performance highlight within a broader open-source firmware project.</p>
+          <dl class="stats"><div><dd class="stat">8,000 <small>Hz</small></dd><dt>USB polling rate at 8K</dt></div><div><dd class="stat">125 <small>μs</small></dd><dt>Nominal interval at 8K</dt></div></dl>
+        </div>
+        <figure role="group" aria-label="After the same key event, the next polling opportunity comes much sooner at 8K than at 1K.">
+          <!-- art:polling --><!-- art:polling-small -->
+          <figcaption><span class="key-on">Next polling opportunity</span><span>Polling cadence illustration · Not a latency benchmark</span></figcaption>
+        </figure>
+      </div>
+      <p class="banner"><!-- icon:info --><span>8 kHz denotes a nominal 125 μs USB polling interval, not end-to-end input latency or keyboard scan rate. Actual performance and available rates depend on hardware, firmware, host, and configuration. 8K is a performance highlight; it does not define the project’s future polling rates or connection options.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="keychron">
+    <div class="section-heading"><div><p class="eyebrow">From Keychron</p><h2>Made for Keychron magnetic keyboards.</h2></div><p>MKF is the open-source firmware for supported Keychron magnetic keyboards.</p></div>
+    <ul class="cards"><li class="card"><span class="card-icon"><!-- icon:graph --></span><h3>Keychron Q6 HE 8K</h3><p>Runs MKF. RTINGS bought one at retail and ran it through its keyboard test bench.</p><a href="https://www.rtings.com/keyboard/reviews/keychron/q6-q1-q3-q16-etc-he-8k">Read the RTINGS review</a></li><li class="card"><span class="card-icon"><!-- icon:people --></span><h3>Keychron Q3 HE 8K</h3><p>Runs MKF. It is the keyboard Legacy competes on in Counter-Strike 2.</p><a href="https://www.keychron.com/pages/keychron-legacy">See Keychron × Legacy</a></li><li class="card"><span class="card-icon"><!-- icon:package --></span><h3>Keychron MKF updater</h3><p>Build the firmware from source, then select your matching build in the updater.</p><a href="https://launcher.keychron.com/mkf-updater/">Open the updater</a></li></ul>
+  </section>
+
+  <section class="wrap section" id="rtings">
+    <div class="section-heading"><div><p class="eyebrow">Case study · Keychron Q6 HE 8K</p><h2>MKF, measured:<br>9.3 Raw Performance at RTINGS.</h2></div><p>The Keychron Q6 HE 8K runs MKF. RTINGS bought one at retail and ran it through its keyboard test bench. These are the numbers it published on June 16, 2026.</p></div>
+    <ul class="box cells"><li class="cell lead-cell"><p class="stat">9.3</p><p>Raw Performance · RTINGS score</p><div class="scale" aria-hidden="true"><div class="segments"><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:30%"></i></div><div class="ends"><span>0</span><span>10</span></div></div></li><li class="cell "><p class="stat">8.9</p><p>Gaming · RTINGS score</p><div class="scale" aria-hidden="true"><div class="segments"><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:100%"></i><i style="--v:90%"></i><i style="--v:0%"></i></div><div class="ends"><span>0</span><span>10</span></div></div></li><li class="cell "><p class="stat">1.4 <small>ms</small></p><p>Single-key latency · wired, 8000 Hz</p><div class="scale" aria-hidden="true"><div class="bar" style="--v:70%"></div><div class="ends"><span>0</span><span>1 ms</span><span>2 ms</span></div></div></li><li class="cell "><p class="stat">1.5 <small>ms</small></p><p>Multi-key latency · wired, 8000 Hz</p><div class="scale" aria-hidden="true"><div class="bar" style="--v:75%"></div><div class="ends"><span>0</span><span>1 ms</span><span>2 ms</span></div></div></li><li class="cell "><p class="stat">8,000 <small>Hz</small></p><p>Effective update rate</p><div class="scale" aria-hidden="true"><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ends"><span>8 updates in 1 ms</span></div></div></li><li class="cell "><p class="stat">0.01 <small>mm</small></p><p>Minimum step depth</p><div class="scale" aria-hidden="true"><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ends"><span>0</span><span>0.10 mm</span></div></div></li></ul>
+    <p class="note">Scores and measurements are from RTINGS.com (test methodology v1.4.3). Latency was measured wired at 8000 Hz with 0.10 mm actuation and 0.01 mm Rapid Trigger. RTINGS tested the full-size Q6 HE 8K, the model with the most keys in the series. Models with fewer keys have less to scan on each pass, so in theory they can scan faster and respond with lower latency. <a href="https://www.rtings.com/keyboard/reviews/keychron/q6-q1-q3-q16-etc-he-8k">Read the full review at RTINGS</a></p>
+  </section>
+
+  <section class="wrap section" id="legacy">
+    <div class="section-heading"><div><p class="eyebrow">In competition · Legacy, CS2</p><h2>MKF, on stage:<br>Legacy competes on it.</h2></div><p>Legacy is a Brazilian Counter-Strike 2 team and Keychron’s official CS2 peripherals partner. The keyboard the team competes on is the Keychron Q3&nbsp;HE&nbsp;8K, and it runs MKF.</p></div>
+    <div class="legacy">
+      <ul class="box results">
+        <li><div><p class="stat">Top 10</p><p>HLTV ranking · October 2026</p></div><!-- art:top-10 --></li>
+        <li><div><p class="stat">No. 2</p><p>Valve ranking peak · 2026</p></div><!-- art:no-2 --></li>
+        <li><div><p class="stat">3</p><p>International titles since 2025</p></div><!-- art:titles --></li>
+      </ul>
+      <figure class="box photo"><img src="/legacy-latto.jpg" alt="A Legacy player in the team jersey at a Keychron keyboard" width="894" height="1010" loading="lazy"><figcaption>latto warming up at PGL Masters Bucharest 2026. Photo: Legacy (@Legacyggbr)</figcaption></figure>
+    </div>
+    <p class="note">In a professional match, a missed input or a keyboard fault costs rounds, so what a team plays on is a test of stability as much as speed. Legacy has worn the Keychron name on its jersey since October 2026. The ranking and titles above are the team’s own record and include results from before the partnership. <a href="https://www.keychron.com/pages/keychron-legacy">See the Keychron × Legacy page</a></p>
+  </section>
+
+  <section class="wrap section" id="open-source">
+    <div class="section-heading"><div><p class="eyebrow">An open project</p><h2>Good firmware starts in the open.</h2></div><p>The home for MKF’s source code and documentation.</p></div>
+    <ul class="box rows"><li><!-- icon:mark-github --><h3>Source repository</h3><p>The official MKF codebase and project history.</p><a class="button small" href="https://github.com/Keychron/MKF" aria-label="Source repository: Open link">Open link <!-- icon:link-external --></a></li><li><!-- icon:book --><h3>Documentation</h3><p>Project setup, supported boards, and contribution details.</p><a class="button small" href="https://github.com/Keychron/MKF/blob/main/README.md" aria-label="Documentation: Open link">Open link <!-- icon:link-external --></a></li><li><!-- icon:law --><h3>Project license</h3><p>MKF firmware is licensed under GNU GPL version 3 (GPL-3.0).</p><a class="button small" href="https://www.gnu.org/licenses/gpl-3.0.html" aria-label="Project license: GPL-3.0">GPL-3.0 <!-- icon:link-external --></a></li></ul>
+    <p class="note">Supported keyboards, feature availability, and release status are subject to the official project documentation. No compatibility list is implied by this page.</p>
+    <div class="thanks"><!-- icon:heart --><div><h3>Acknowledgments</h3><p>MKF builds on code from <a href="https://github.com/qmk/qmk_firmware">QMK Firmware</a>, including key processing, debounce, RGB matrix, VIA support, haptic and encoder handling, and EEPROM wear leveling. The original authors’ copyright notices are kept in the source files. Thank you to the QMK community and everyone who has contributed to it.</p></div></div>
+    <div class="box work"><div><p class="eyebrow">Work with Keychron</p><h2>From firmware to finished product.</h2><p class="body">MKF is open for anyone to build on. If you would rather have a partner, Keychron also offers development and manufacturing services, from firmware through to the finished product.</p></div><div class="contact"><a class="button primary" href="mailto:jocelyn@keychron.com">Contact us</a><p>jocelyn@keychron.com</p></div></div>
+  </section>
+
+  <section class="wrap invitation">
+    <!-- icon:comment-discussion -->
+    <p class="eyebrow">An open invitation</p><h2>Help shape what comes next.</h2><p class="body">Share ideas, explore the code, and take part in MKF.</p>
+    <a class="button" href="https://github.com/Keychron/MKF"><!-- icon:mark-github --> Explore the project <!-- icon:arrow-right --></a>
+  </section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="footer-top"><div class="footer-brand"><p><!-- icon:logo --> <b>MKF</b></p><p>Magnetic Keyboard Firmware.<br>Open source. For the community.</p></div><div><h2>Project</h2><a href="#overview">Overview</a><a href="#features">Features</a><a href="#performance">Performance</a><a href="#open-source">Source &amp; documentation</a></div><div><h2>Resources</h2><a href="https://github.com/Keychron/MKF">Source repository</a><a href="https://github.com/Keychron/MKF/blob/main/README.md">Documentation</a><a href="https://launcher.keychron.com/mkf-updater/">Keychron MKF updater</a></div><div><h2>Open source</h2><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a><a href="https://github.com/Keychron/MKF">Explore the project</a></div></div>
+  <div class="footer-bottom"><p>MKF — Magnetic Keyboard Firmware · GPL-3.0</p><p>Unofficial redesign concept · Website by <a href="https://x.com/xeeroo" rel="author">@xeeroo</a></p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+.env*
+
+# Third-party photo, used on the live concept only (see NOTICE.md)
+public/legacy-latto.jpg

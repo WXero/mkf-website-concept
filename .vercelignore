@@ -1,0 +1,6 @@
+# Replaces .gitignore for `vercel deploy`, so the Legacy photo is still uploaded
+node_modules
+dist
+.vercel
+.env*
+.git
